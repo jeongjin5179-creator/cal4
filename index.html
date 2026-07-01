@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>계산기</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background:#C8E6C9;
+    font-family:"맑은 고딕",sans-serif;
+}
+
+.container{
+
+    width:420px;
+
+    margin:30px auto;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 0 20px gray;
+
+    text-align:center;
+
+    border:5px solid #4CAF50;
+
+}
+
+h1{
+
+    background:#2E7D32;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    font-size:40px;
+
+    margin-bottom:20px;
+
+}
+
+.math{
+
+    font-size:18px;
+
+    color:#2E7D32;
+
+    margin-bottom:15px;
+
+    font-style:italic;
+
+}
+
+#display{
+
+    width:95%;
+
+    height:60px;
+
+    font-size:28px;
+
+    text-align:right;
+
+    padding-right:10px;
+
+    margin-bottom:20px;
+
+    border:3px solid #66BB6A;
+
+    border-radius:10px;
+
+    background:#F1F8E9;
+
+}
+
+.buttons{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:10px;
+
+}
+
+button{
+
+    height:60px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:0.2s;
+
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+}
+
+.number{
+
+    background:#A5D6A7;
+
+}
+
+.operator{
+
+    background:#81C784;
+
+    color:white;
+
+}
+
+.equal{
+
+    background:#43A047;
+
+    color:white;
+
+}
+
+.clear{
+
+    background:#EF5350;
+
+    color:white;
+
+}
+
+.footer{
+
+    margin-top:25px;
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    color:#1B5E20;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧮 계산기</h1>
+
+<div class="math">
+∑ Mathematics · π · √ · x² · f(x) · ∞
+</div>
+
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearDisplay()">C</button>
+<button class="operator" onclick="append('/')">÷</button>
+<button class="operator" onclick="append('*')">×</button>
+<button class="operator" onclick="append('-')">-</button>
+
+<button class="number" onclick="append('7')">7</button>
+<button class="number" onclick="append('8')">8</button>
+<button class="number" onclick="append('9')">9</button>
+<button class="operator" onclick="append('+')">+</button>
+
+<button class="number" onclick="append('4')">4</button>
+<button class="number" onclick="append('5')">5</button>
+<button class="number" onclick="append('6')">6</button>
+<button class="equal" onclick="calculate()" rowspan="2">=</button>
+
+<button class="number" onclick="append('1')">1</button>
+<button class="number" onclick="append('2')">2</button>
+<button class="number" onclick="append('3')">3</button>
+
+<button class="number" onclick="append('0')">0</button>
+<button class="number" onclick="append('.')">.</button>
+<button class="operator" onclick="backspace()">⌫</button>
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+
+<div class="footer">
+전 정 진
+</div>
+
+</div>
+
+<script>
+
+function append(value){
+
+document.getElementById("display").value += value;
+
+}
+
+function clearDisplay(){
+
+document.getElementById("display").value="";
+
+}
+
+function backspace(){
+
+let d=document.getElementById("display");
+
+d.value=d.value.slice(0,-1);
+
+}
+
+function calculate(){
+
+try{
+
+document.getElementById("display").value=
+eval(document.getElementById("display").value);
+
+}
+
+catch{
+
+alert("계산식을 확인하세요.");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
